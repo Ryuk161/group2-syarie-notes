@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Act 814 — Syarie Legal Profession Notes</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #0D0D0D; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: #0D0D0D; }
+    ::-webkit-scrollbar-thumb { background: #2A2218; border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: #4A3E2A; }
+    .card { transition: transform 0.2s, border-color 0.2s; }
+    .card:hover { transform: translateY(-2px); }
+    .nav-btn { transition: all 0.2s; }
+    .nav-btn:hover { opacity: 0.85; }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <script type="text/babel">
+    const { useState } = React;
+
+    const sections = [
+      {
+        id: "overview", icon: "⚖️", title: "Act Overview",
+        color: "#C8A96E", bg: "#1A1208", tag: "ACT 814",
+        points: [
+          { label: "Full Name",     value: "Syarie Legal Profession (Federal Territories) Act 2019" },
+          { label: "Royal Assent",  value: "15 November 2019" },
+          { label: "Gazette",       value: "29 November 2019" },
+          { label: "Purpose",       value: "Regulate Syarie legal profession, establish qualifying board, Badan & Majlis Peguam Syarie in Federal Territories" },
+        ],
+      },
+      {
+        id: "qualify", icon: "🎓", title: "Who Can Be a Peguam Syarie?",
+        color: "#7EC8A9", bg: "#081A12", tag: "PART III",
+        points: [
+          { label: "Age",         value: "At least 21 years old" },
+          { label: "Religion",    value: "Must be a Muslim" },
+          { label: "Nationality", value: "Citizen or Permanent Resident of Malaysia" },
+          { label: "Character",   value: "Good character, no criminal conviction, not bankrupt" },
+          { label: "Education",   value: "Board-prescribed qualification OR advocate & solicitor with syariah qualification" },
+          { label: "Pupillage",   value: "6 months with a master who has 7+ years active practice in FT" },
+        ],
+      },
+      {
+        id: "pupillage", icon: "📋", title: "Pupillage Rules",
+        color: "#A97EC8", bg: "#120814", tag: "SS 13–14",
+        points: [
+          { label: "Duration",           value: "6 months (default)" },
+          { label: "Master Requirement", value: "Active in FT for at least 7 years preceding pupillage" },
+          { label: "Employment",         value: "Pupil cannot hold other employment without written leave from Majlis" },
+          { label: "Exception 1",        value: "Majlis may allow pupillage in other States or with master < 7 yrs on special grounds" },
+          { label: "Exception 2",        value: "Majlis may allow different parts of pupillage with different masters" },
+          { label: "Syariah Officer",    value: "Exempt from pupillage if served as syariah officer for ≥ 1 year (need certificate)" },
+        ],
+      },
+      {
+        id: "board", icon: "🏛️", title: "Qualifying Board (s. 3–10)",
+        color: "#C8767E", bg: "#1A0809", tag: "PART II",
+        points: [
+          { label: "Chairman",         value: "Chief Syariah Judge" },
+          { label: "Deputy Chairman",  value: "Chairman of Majlis Peguam Syarie" },
+          { label: "Members",          value: "AG Chambers rep (Muslim), Chief Syariah Prosecutor, senior Peguam Syarie (20+ yrs), 2 academics (syariah + legal)" },
+          { label: "Term",             value: "Appointed members serve 3 years, eligible for 1 renewal" },
+          { label: "Quorum",           value: "5 members" },
+          { label: "Meetings",         value: "At least 4 times a year" },
+          { label: "Secretary",        value: "Chief Registrar of Syariah Appeal Court FT" },
+        ],
+      },
+      {
+        id: "apc", icon: "📜", title: "Annual Practising Certificate",
+        color: "#C8B47E", bg: "#1A1308", tag: "PART IV",
+        points: [
+          { label: "Step 1",         value: "Apply for Supporting Acknowledgement from Majlis Peguam Syarie" },
+          { label: "Step 2",         value: "Majlis issues SA within 21 days if requirements met" },
+          { label: "Step 3",         value: "Submit APC application + SA + declaration + fee to Chief Registrar" },
+          { label: "Validity",       value: "From date of issuance until 31 December of that year" },
+          { label: "January Rule",   value: "If applied in January → deemed valid from 1 January" },
+          { label: "Disqualified if",value: "Not practising as sole prop/partnership in FT, or gainfully employed elsewhere (unless Majlis approves)" },
+          { label: "Auto Expire",    value: "On removal from Register; suspended if declared bankrupt" },
+        ],
+      },
+      {
+        id: "rights", icon: "🛡️", title: "Rights & Privileges",
+        color: "#7E9EC8", bg: "#08101A", tag: "PART V",
+        points: [
+          { label: "Core Right",          value: "Exclusive right to appear & plead in all Syariah Courts in FT" },
+          { label: "Equality",            value: "All Peguam Syarie have equal rights & privileges without differentiation" },
+          { label: "Pre-Practice Rule",   value: "Must be registered AND hold valid APC before practising" },
+          { label: "Exempt Persons",      value: "AG, Solicitor General, Director of Legal Aid, Syariah Officers, Syariah Prosecutors (must be Muslim)" },
+          { label: "Unauthorized Practice",value: "Fine ≤ RM5,000 OR imprisonment ≤ 3 years or both (s.35)" },
+          { label: "Fake Title",          value: "Same penalty — falsely claiming to be a Peguam Syarie" },
+        ],
+      },
+      {
+        id: "badan", icon: "🤝", title: "Badan & Majlis Peguam Syarie",
+        color: "#7EC8BE", bg: "#081A18", tag: "PART VII",
+        points: [
+          { label: "Badan",             value: "Body corporate with perpetual succession; can sue & be sued (s.42)" },
+          { label: "Membership",        value: "All registered Peguam Syarie with valid APC are automatic members" },
+          { label: "Majlis Composition",value: "13 elected Peguam Syarie + immediate past President & VP" },
+          { label: "Election Cycle",    value: "Every 2 years — nominations in Oct, election in last week of Oct" },
+          { label: "Term",              value: "1 Jan (post-election) to 31 Dec of following year" },
+          { label: "President Limit",   value: "Max 2 consecutive years" },
+          { label: "Subscription Cap",  value: "≤ RM300 per member per year (unless 2/3 vote at AGM)" },
+          { label: "Disqualified if",   value: "MP/ADUN, holds office in political party or trade union" },
+        ],
+      },
+      {
+        id: "discipline", icon: "⚠️", title: "Disciplinary Proceedings",
+        color: "#C87E7E", bg: "#1A0808", tag: "PART IX",
+        points: [
+          { label: "Authority",          value: "Majlis Peguam Syarie has disciplinary authority over all Peguam Syarie & pupils" },
+          { label: "Misconduct Includes",value: "Criminal conviction, court duty breach, fraud, rule breach, bankruptcy, touting, overcharging, disrepute" },
+          { label: "Penalties",          value: "Reprimand | Fine ≤ RM50,000 | Suspension ≤ 5 years | Strike off from Register" },
+          { label: "Restitution",        value: "Disciplinary Board may order return of client moneys" },
+          { label: "Time Limit",         value: "Complaints must be lodged within 6 years (fraud: time runs from discovery)" },
+          { label: "Appeal",             value: "To Syariah High Court within 30 days of notification" },
+          { label: "Discipline Fund",    value: "All fines paid in; all proceeding costs paid out" },
+        ],
+      },
+      {
+        id: "keycases", icon: "💡", title: "Key Terms to Know",
+        color: "#B4C87E", bg: "#111A08", tag: "GLOSSARY",
+        points: [
+          { label: "Peguam Syarie",           value: "Admitted to Syariah High Court + registered under s.24" },
+          { label: "Pupil",                   value: "Qualified person undergoing pupillage under s.13" },
+          { label: "Master",                  value: "Peguam Syarie supervising a pupil" },
+          { label: "Unauthorized Person",     value: "Name NOT in Register AND no valid APC" },
+          { label: "State Peguam Syarie",     value: "Admitted in any Malaysian state — can apply to FT bar (s.12(2))" },
+          { label: "Syariah Court",           value: "Lower, High or Appeal Court under Administration of Islamic Law (FT) Act 1993" },
+          { label: "Supporting Acknowledgement", value: "Pre-requisite document from Majlis before applying for APC" },
+        ],
+      },
+      {
+        id: "about", icon: "✦", title: "About",
+        color: "#C8A96E", bg: "#1A1208", tag: "ABOUT",
+        points: [],
+      },
+    ];
+
+    function App() {
+      const [active, setActive] = useState("overview");
+      const [menuOpen, setMenuOpen] = useState(false);
+      const current = sections.find(s => s.id === active);
+
+      const selectSection = (id) => {
+        setActive(id);
+        setMenuOpen(false);
+      };
+
+      return (
+        <div style={{
+          minHeight: "100vh", height: "100vh",
+          background: "linear-gradient(135deg,#0D0D0D 0%,#141008 50%,#0D0D0D 100%)",
+          fontFamily: "'Georgia','Times New Roman',serif",
+          color: "#E8DCC8",
+          display: "flex", flexDirection: "column",
+          overflow: "hidden",
+        }}>
+
+          {/* ── Header ── */}
+          <div style={{
+            borderBottom: "1px solid #2A2218",
+            padding: "16px 24px",
+            background: "rgba(0,0,0,0.5)",
+            backdropFilter: "blur(10px)",
+            display: "flex", alignItems: "center", gap: "14px", flexShrink: 0,
+          }}>
+            {/* hamburger (mobile) */}
+            <button onClick={() => setMenuOpen(o => !o)} style={{
+              display: "none", background: "none", border: "none",
+              color: "#C8A96E", fontSize: "20px", cursor: "pointer",
+              padding: "0 4px",
+            }} className="hamburger">☰</button>
+
+            <div style={{
+              background: "#C8A96E", color: "#0D0D0D",
+              fontWeight: "900", fontSize: "10px", letterSpacing: "3px",
+              padding: "4px 10px", fontFamily: "monospace", flexShrink: 0,
+            }}>ACT 814</div>
+
+            <h1 style={{
+              fontSize: "clamp(12px,1.8vw,18px)", fontWeight: "400",
+              letterSpacing: "0.5px", color: "#E8DCC8", flex: 1,
+            }}>
+              Syarie Legal Profession{" "}
+              <span style={{ color: "#C8A96E" }}>(Federal Territories)</span>{" "}
+              Act 2019
+            </h1>
+
+            <div style={{
+              fontSize: "10px", color: "#4A3E2A",
+              fontFamily: "monospace", letterSpacing: "2px", flexShrink: 0,
+            }}>LAW NOTES ✦</div>
+          </div>
+
+          {/* ── Body ── */}
+          <div style={{ display: "flex", flex: 1, overflow: "hidden", position: "relative" }}>
+
+            {/* Sidebar */}
+            <div style={{
+              width: "210px", minWidth: "210px",
+              borderRight: "1px solid #2A2218",
+              overflowY: "auto",
+              background: "rgba(0,0,0,0.2)",
+              flexShrink: 0,
+            }} className="sidebar">
+              {sections.map(s => (
+                <button key={s.id} className="nav-btn"
+                  onClick={() => selectSection(s.id)}
+                  style={{
+                    width: "100%", textAlign: "left",
+                    background: active === s.id ? `${s.color}15` : "transparent",
+                    border: "none",
+                    borderLeft: active === s.id ? `3px solid ${s.color}` : "3px solid transparent",
+                    padding: "11px 18px", cursor: "pointer",
+                    display: "flex", alignItems: "center", gap: "10px",
+                  }}>
+                  <span style={{ fontSize: "17px" }}>{s.icon}</span>
+                  <div>
+                    <div style={{
+                      fontSize: "10px", color: active === s.id ? s.color : "#6A5E4A",
+                      fontFamily: "monospace", letterSpacing: "1.5px", fontWeight: "700",
+                    }}>{s.tag}</div>
+                    <div style={{
+                      fontSize: "11px", color: active === s.id ? "#E8DCC8" : "#8A7E6A",
+                      lineHeight: "1.3", marginTop: "2px",
+                    }}>{s.title}</div>
+                  </div>
+                </button>
+              ))}
+            </div>
+
+            {/* Mobile overlay menu */}
+            {menuOpen && (
+              <div style={{
+                position: "absolute", top: 0, left: 0, right: 0, bottom: 0,
+                background: "#0D0D0D", zIndex: 100, overflowY: "auto",
+              }}>
+                {sections.map(s => (
+                  <button key={s.id} className="nav-btn"
+                    onClick={() => selectSection(s.id)}
+                    style={{
+                      width: "100%", textAlign: "left",
+                      background: active === s.id ? `${s.color}15` : "transparent",
+                      border: "none",
+                      borderLeft: active === s.id ? `3px solid ${s.color}` : "3px solid transparent",
+                      padding: "14px 24px", cursor: "pointer",
+                      display: "flex", alignItems: "center", gap: "12px",
+                    }}>
+                    <span style={{ fontSize: "20px" }}>{s.icon}</span>
+                    <div>
+                      <div style={{
+                        fontSize: "11px", color: active === s.id ? s.color : "#6A5E4A",
+                        fontFamily: "monospace", letterSpacing: "1.5px", fontWeight: "700",
+                      }}>{s.tag}</div>
+                      <div style={{
+                        fontSize: "13px", color: active === s.id ? "#E8DCC8" : "#8A7E6A",
+                        lineHeight: "1.4", marginTop: "3px",
+                      }}>{s.title}</div>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {/* Main */}
+            <div style={{ flex: 1, overflowY: "auto", padding: "28px 28px 20px" }}>
+              {current && current.id === "about" ? (
+                /* ── About Page ── */
+                <div style={{ animation: "fadeIn 0.3s ease", maxWidth: "560px", margin: "0 auto" }}>
+                  <div style={{ textAlign: "center", marginBottom: "44px", paddingTop: "20px" }}>
+                    <div style={{ fontSize: "60px", marginBottom: "14px", filter: "drop-shadow(0 0 30px #C8A96E88)" }}>⚖️</div>
+                    <div style={{ fontFamily: "monospace", fontSize: "9px", letterSpacing: "6px", color: "#4A3E2A", marginBottom: "10px" }}>
+                      SYARIE LEGAL PROFESSION — ACT 814
+                    </div>
+                    <div style={{ width: "60px", height: "1px", background: "linear-gradient(90deg,transparent,#C8A96E,transparent)", margin: "0 auto" }}/>
+                  </div>
+
+                  <div style={{
+                    border: "1px solid #C8A96E40", borderTop: "3px solid #C8A96E",
+                    background: "linear-gradient(135deg,#1A1208 0%,#0D0D0D 100%)",
+                    padding: "36px 38px", position: "relative", overflow: "hidden", marginBottom: "16px",
+                  }}>
+                    <div style={{
+                      position: "absolute", top: "-30px", right: "-30px", width: "120px", height: "120px",
+                      background: "radial-gradient(circle,#C8A96E12 0%,transparent 70%)", borderRadius: "50%",
+                    }}/>
+                    <div style={{ fontFamily: "monospace", fontSize: "9px", letterSpacing: "4px", color: "#C8A96E88", marginBottom: "18px" }}>
+                      CREATED BY
+                    </div>
+                    <div style={{ fontSize: "36px", fontWeight: "400", color: "#E8DCC8", letterSpacing: "2px", marginBottom: "6px", textShadow: "0 0 40px #C8A96E30" }}>
+                      Hanif Saad
+                    </div>
+                    <div style={{ width: "40px", height: "2px", background: "#C8A96E", marginBottom: "22px" }}/>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
+                      <div style={{ width: "28px", height: "28px", border: "1px solid #C8A96E60", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", flexShrink: 0 }}>🏛️</div>
+                      <div>
+                        <div style={{ fontFamily: "monospace", fontSize: "9px", letterSpacing: "2px", color: "#6A5E4A", marginBottom: "2px" }}>INSTITUTION</div>
+                        <div style={{ fontSize: "13px", color: "#C8BEA8" }}>Universiti Teknologi MARA <span style={{ color: "#C8A96E" }}>(UiTM)</span></div>
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "12px" }}>
+                      <div style={{ width: "28px", height: "28px", border: "1px solid #C8A96E60", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", flexShrink: 0 }}>📚</div>
+                      <div>
+                        <div style={{ fontFamily: "monospace", fontSize: "9px", letterSpacing: "2px", color: "#6A5E4A", marginBottom: "2px" }}>FACULTY</div>
+                        <div style={{ fontSize: "13px", color: "#C8BEA8" }}>Faculty of Law</div>
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                      <div style={{ width: "28px", height: "28px", border: "1px solid #C8A96E60", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "13px", flexShrink: 0 }}>🎓</div>
+                      <div>
+                        <div style={{ fontFamily: "monospace", fontSize: "9px", letterSpacing: "2px", color: "#6A5E4A", marginBottom: "2px" }}>STATUS</div>
+                        <div style={{ fontSize: "13px", color: "#C8BEA8" }}>
+                          Law Student · <span style={{ color: "#C8A96E" }}>UiTM Law School</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div style={{ border: "1px solid #2A2218", borderLeft: "3px solid #4A3E2A", background: "#0D0D0D", padding: "18px 22px", marginBottom: "20px" }}>
+                    <div style={{ fontFamily: "monospace", fontSize: "9px", letterSpacing: "3px", color: "#4A3E2A", marginBottom: "10px" }}>NOTE</div>
+                    <p style={{ fontSize: "12px", color: "#6A5E4A", lineHeight: "1.8", margin: 0 }}>
+                      These notes are prepared for personal academic reference based on the{" "}
+                      <span style={{ color: "#8A7E6A" }}>Syarie Legal Profession (Federal Territories) Act 2019 [Act 814]</span>.
+                      All content is sourced directly from the Act. Not intended as legal advice.
+                    </p>
+                  </div>
+
+                  <div style={{ textAlign: "center", fontFamily: "monospace", fontSize: "10px", color: "#2E2618", letterSpacing: "2px", paddingTop: "4px" }}>
+                    © {new Date().getFullYear()} Hanif Saad · UiTM Law
+                  </div>
+                </div>
+
+              ) : current && (
+                <div key={current.id} style={{ animation: "fadeIn 0.3s ease" }}>
+
+                  {/* Section header */}
+                  <div style={{
+                    display: "flex", alignItems: "flex-start", gap: "18px",
+                    marginBottom: "28px", paddingBottom: "22px",
+                    borderBottom: `1px solid ${current.color}30`,
+                  }}>
+                    <div style={{ fontSize: "44px", lineHeight: 1 }}>{current.icon}</div>
+                    <div>
+                      <div style={{
+                        fontFamily: "monospace", fontSize: "10px",
+                        letterSpacing: "3px", color: current.color,
+                        fontWeight: "700", marginBottom: "6px",
+                      }}>{current.tag}</div>
+                      <h2 style={{
+                        fontSize: "clamp(18px,3vw,26px)", fontWeight: "400",
+                        color: "#E8DCC8", letterSpacing: "0.5px",
+                      }}>{current.title}</h2>
+                    </div>
+                  </div>
+
+                  {/* Cards grid */}
+                  <div style={{
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fill,minmax(280px,1fr))",
+                    gap: "14px",
+                  }}>
+                    {current.points.map((p, i) => (
+                      <div key={i} className="card" style={{
+                        background: `linear-gradient(135deg,${current.bg} 0%,#0D0D0D 100%)`,
+                        border: `1px solid ${current.color}25`,
+                        borderLeft: `3px solid ${current.color}`,
+                        padding: "16px 18px",
+                        position: "relative",
+                      }}>
+                        <div style={{
+                          position: "absolute", top: "9px", right: "13px",
+                          fontFamily: "monospace", fontSize: "10px",
+                          color: `${current.color}35`, fontWeight: "700",
+                        }}>{String(i + 1).padStart(2, "0")}</div>
+
+                        <div style={{
+                          fontFamily: "monospace", fontSize: "10px",
+                          letterSpacing: "2px", color: current.color,
+                          fontWeight: "700", marginBottom: "7px",
+                          textTransform: "uppercase",
+                        }}>{p.label}</div>
+
+                        <div style={{
+                          fontSize: "13px", color: "#C8BEA8", lineHeight: "1.7",
+                        }}>{p.value}</div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* ── Footer ── */}
+          <div style={{
+            borderTop: "1px solid #2A2218",
+            padding: "12px 24px",
+            background: "rgba(0,0,0,0.4)",
+            display: "flex", gap: "20px",
+            flexWrap: "wrap", alignItems: "center", flexShrink: 0,
+          }}>
+            <span style={{ fontFamily: "monospace", fontSize: "10px", color: "#4A3E2A", letterSpacing: "2px" }}>
+              QUICK REF ✦
+            </span>
+            {[
+              ["Admission Appeal",    "s. 22 → 30 days"],
+              ["Disciplinary Appeal", "s. 84 → 30 days"],
+              ["Max Fine",            "RM 50,000"],
+              ["Max Suspension",      "5 years"],
+              ["Complaint Limit",     "6 years"],
+            ].map(([k, v], i) => (
+              <div key={i} style={{ display: "flex", gap: "6px", alignItems: "center" }}>
+                <span style={{ fontFamily: "monospace", fontSize: "9px", color: "#C8A96E", letterSpacing: "1px" }}>{k}:</span>
+                <span style={{ fontFamily: "monospace", fontSize: "9px", color: "#8A7E6A" }}>{v}</span>
+              </div>
+            ))}
+            <div style={{
+              marginLeft: "auto", fontFamily: "monospace",
+              fontSize: "9px", color: "#2A2010",
+              letterSpacing: "1.5px", userSelect: "none",
+            }}>© hanif saad</div>
+          </div>
+
+          {/* Responsive styles */}
+          <style>{`
+            @media (max-width: 640px) {
+              .sidebar { display: none !important; }
+              .hamburger { display: block !important; }
+            }
+          `}</style>
+        </div>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+  </script>
+</body>
+</html>
